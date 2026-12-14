@@ -29,7 +29,7 @@ claude mcp add --transport http --scope user yangopen https://yangopen.com/mcp
 
 | Area | Tools |
 |---|---|
-| Text to speech | `list_voices`, `text_to_speech` (free voices: Vietnamese, English, Chinese, Japanese, Korean, Thai, French, Spanish), `text_to_speech_plus` (about 2,600 Plus voices, Northern, Central and Southern Vietnamese accents) |
+| Text to speech | `list_voices`, `text_to_speech` (Basic voices: Vietnamese, English, Chinese, Japanese, Korean, Thai, French, Spanish), `text_to_speech_plus` (about 2,200 Plus voices in 19 languages, Northern, Central and Southern Vietnamese accents) |
 | Photos | `remove_background`, `sharpen_image`, `colorize_photo`, `scan_document` |
 | PDF | `merge_pdf`, `extract_pdf_pages`, `delete_pdf_pages`, `rotate_pdf`, `compress_pdf`, `pdf_to_images`, `pdf_to_markdown` |
 | Pictures | `images_to_pdf`, `compress_image`, `resize_image`, `convert_image` (HEIC to JPG and more) |

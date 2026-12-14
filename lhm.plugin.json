@@ -1,7 +1,7 @@
 {
   "identifier": "yangyang1508-yangopen-mcp",
   "name": "YangOpen",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Hosted remote MCP server with 27 tools: Vietnamese-first text to speech (8 languages free, about 2,600 Plus voices), background removal, photo sharpening and colorizing, PDF merge/split/compress, PDF to Markdown, image convert and resize, QR codes and audio to text. OAuth sign-in at the first tool call, for accounts made before 14 December 2026; free daily allowance.",
   "author": "YangOpen",
   "authorUrl": "https://yangopen.com",
@@ -38,7 +38,7 @@
     {
       "name": "list_voices",
       "title": "List or search the voices",
-      "description": "The YangOpen voices. tier \"free\" (default): sixteen free voices — two Vietnamese (Southern accent), American and British English, Mandarin, Japanese, Korean, Thai, French and Spanish. tier \"plus\": the paid voices, about 2,600 — 195 Vietnamese (Northern, Central and Southern), English, Spanish, Mandarin, French, Japanese and Korean; search them by language, gender and words in the name or style. Returns the id to pass to text_to_speech (free) or text_to_speech_plus (plus).",
+      "description": "The Yangopen voices. tier \"free\" (default): the sixteen Basic voices — two Vietnamese (Southern accent), American and British English, Mandarin, Japanese, Korean, Thai, French and Spanish. tier \"plus\": the Plus voices, about 2,200 — 195 Vietnamese (Northern, Central and Southern), English, Mandarin, and Spanish, German, French, Portuguese, Arabic, Italian, Japanese, Dutch, Swedish, Polish, Turkish, Korean, Russian, Danish, Finnish and Greek; search them by language, gender and words in the name or style. Returns the id to pass to text_to_speech (free) or text_to_speech_plus (plus).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -48,12 +48,12 @@
               "free",
               "plus"
             ],
-            "description": "free (default) or plus.",
+            "description": "free (the Basic voices, default) or plus (the Plus voices).",
             "default": "free"
           },
           "language": {
             "type": "string",
-            "description": "Optional language: vi, en, en-US, en-GB, zh, ja, ko, th, fr or es."
+            "description": "Optional language code: vi, en, en-US, en-GB, zh, ja, ko, fr, es; free also th; plus also de, pt, ar, it, nl, sv, pl, tr, ru, da, fi, el."
           },
           "gender": {
             "type": "string",
@@ -130,8 +130,8 @@
     },
     {
       "name": "text_to_speech",
-      "title": "Read text aloud as an MP3 (free voices)",
-      "description": "Turn text into speech with a free YangOpen voice and get a link to the MP3. It costs no credit; it counts against the user's free daily allowance. Up to 3,000 characters per call: split longer text at sentence ends and call once per part. The link works for 24 hours; give it to the user exactly as returned. The text is sent to an outside speech service to be read; it is not stored.",
+      "title": "Read text aloud as an MP3 (Basic voices)",
+      "description": "Turn text into speech with a Basic Yangopen voice and get a link to the MP3. It is free; it counts against the user's daily allowance. Up to 3,000 characters per call: split longer text at sentence ends and call once per part. The link works for 24 hours; give it to the user exactly as returned. The text is sent to an outside speech service to be read; it is not stored.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -143,7 +143,7 @@
           },
           "voice": {
             "type": "string",
-            "description": "A free voice id from list_voices. Default yo-baotram (Vietnamese, female).",
+            "description": "A Basic voice id from list_voices. Default yo-baotram (Vietnamese, female).",
             "default": "yo-baotram"
           },
           "speed": {
@@ -195,8 +195,8 @@
     },
     {
       "name": "text_to_speech_plus",
-      "title": "Read text aloud as an MP3 (Plus voices, uses credit)",
-      "description": "Turn text into speech with a Plus voice and get a link to the MP3. Spends the user's prepaid YangOpen credit: 25 credits per 1,000 characters, rounded up to whole credits. The charge is made only when the MP3 is ready, and the answer states what was charged and the balance left. Up to 1,000 characters per call for Vietnamese voices and 400 for the other languages; split longer text at sentence ends. Before a long job, tell the user the cost (characters ÷ 1,000 × 25 credits) and check get_balance. The link works for 24 hours; give it to the user exactly as returned.",
+      "title": "Read text aloud as an MP3 (Plus voices)",
+      "description": "Turn text into speech with a Plus voice and get a link to the MP3. Price: free, within the account's daily limit. Up to 1,000 characters per call for Vietnamese voices and 400 for the other languages; split longer text at sentence ends. The link works for 24 hours; give it to the user exactly as returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -269,7 +269,7 @@
     {
       "name": "get_balance",
       "title": "Credit balance",
-      "description": "The user's YangOpen credit balance, what it buys (Plus voice characters, paid image runs), the prices, and where to top up. Changes nothing.",
+      "description": "The user's Yangopen credit balance from before Yangopen became free. No tool needs credit now. Changes nothing.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -351,7 +351,7 @@
     {
       "name": "remove_background",
       "title": "Remove a photo's background",
-      "description": "Cut the main subject out of a photo and get a PNG with a transparent background. 5 free runs a day for each image tool, then 25 credits a run, charged only when the result is ready. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
+      "description": "Cut the main subject out of a photo and get a PNG with a transparent background. 5 free runs a day for each image tool. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -361,7 +361,7 @@
           },
           "image_url": {
             "type": "string",
-            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another YangOpen image tool works too."
+            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another Yangopen image tool works too."
           }
         },
         "additionalProperties": false
@@ -413,7 +413,7 @@
     {
       "name": "colorize_photo",
       "title": "Colorize a black-and-white photo",
-      "description": "Colour a black-and-white or toned (sepia) photo, with faces restored. A photo that already has colour comes back as it was and costs nothing. 5 free runs a day for each image tool, then 25 credits a run, charged only when the result is ready. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
+      "description": "Colour a black-and-white or toned (sepia) photo, with faces restored. A photo that already has colour comes back as it was and costs nothing. 5 free runs a day for each image tool. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -423,7 +423,7 @@
           },
           "image_url": {
             "type": "string",
-            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another YangOpen image tool works too."
+            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another Yangopen image tool works too."
           },
           "restore_faces": {
             "type": "boolean",
@@ -480,7 +480,7 @@
     {
       "name": "sharpen_image",
       "title": "Sharpen and enlarge a photo",
-      "description": "Make a blurry, small or old photo sharp and larger (AI upscaling). It can also restore faces, and clean scratches and dust from an old print. 5 free runs a day for each image tool, then 25 credits a run, charged only when the result is ready. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
+      "description": "Make a blurry, small or old photo sharp and larger (AI upscaling). It can also restore faces, and clean scratches and dust from an old print. 5 free runs a day for each image tool. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -490,7 +490,7 @@
           },
           "image_url": {
             "type": "string",
-            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another YangOpen image tool works too."
+            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another Yangopen image tool works too."
           },
           "enhance_faces": {
             "type": "boolean",
@@ -508,6 +508,16 @@
             "maximum": 100,
             "default": 70,
             "description": "How much fine texture to keep, 0 to 100: higher keeps more detail, lower removes more noise. Default 70."
+          },
+          "target_resolution": {
+            "type": "string",
+            "enum": [
+              "fhd",
+              "2k",
+              "4k"
+            ],
+            "default": "fhd",
+            "description": "Target long edge: fhd (1920 px), 2k (2560 px), or 4k (3840 px). Photos already larger keep their size. Default fhd."
           }
         },
         "additionalProperties": false
@@ -559,7 +569,7 @@
     {
       "name": "scan_document",
       "title": "Scan a photo of a page",
-      "description": "Turn a phone photo of a page (a document, a receipt, a page of a book) into a flat, straight scan: the page is found, cut out of the background and unbent, and comes back as a JPEG. 5 free runs a day for each image tool, then 25 credits a run, charged only when the result is ready. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
+      "description": "Turn a phone photo of a page (a document, a receipt, a page of a book) into a flat, straight scan: the page is found, cut out of the background and unbent, and comes back as a JPEG. 5 free runs a day for each image tool. Give the photo as file_id (the user uploads it through get_upload_link) or image_url. The result link works for 24 hours; give it to the user exactly as returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -569,7 +579,7 @@
           },
           "image_url": {
             "type": "string",
-            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another YangOpen image tool works too."
+            "description": "Or a public https link to a JPEG, PNG or WebP photo. A result link from another Yangopen image tool works too."
           }
         },
         "additionalProperties": false
@@ -897,7 +907,7 @@
             },
             "minItems": 1,
             "maxItems": 8,
-            "description": "Or public https links to each PDF, in order. Result links from other YangOpen tools work too."
+            "description": "Or public https links to each PDF, in order. Result links from other Yangopen tools work too."
           }
         },
         "additionalProperties": false
@@ -963,7 +973,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "pages": {
             "type": "string",
@@ -1036,7 +1046,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "pages": {
             "type": "string",
@@ -1109,7 +1119,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "angle": {
             "type": "integer",
@@ -1191,7 +1201,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "level": {
             "type": "string",
@@ -1266,7 +1276,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "pages": {
             "type": "string",
@@ -1361,7 +1371,7 @@
             },
             "minItems": 1,
             "maxItems": 8,
-            "description": "Or public https links to each picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF), in order. Result links from other YangOpen tools work too."
+            "description": "Or public https links to each picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF), in order. Result links from other Yangopen tools work too."
           },
           "page_size": {
             "type": "string",
@@ -1436,7 +1446,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another Yangopen tool works too."
           },
           "quality": {
             "type": "integer",
@@ -1520,7 +1530,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another Yangopen tool works too."
           },
           "percent": {
             "type": "number",
@@ -1622,7 +1632,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another Yangopen tool works too."
           },
           "format": {
             "type": "string",
@@ -1700,7 +1710,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the picture (JPEG, PNG, WebP, HEIC, GIF, BMP or TIFF). A result link from another Yangopen tool works too."
           }
         },
         "additionalProperties": false
@@ -1827,7 +1837,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the audio or video file (MP3, M4A, WAV, OGG, FLAC, WebM or MP4, up to 20 minutes). A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the audio or video file (MP3, M4A, WAV, OGG, FLAC, WebM or MP4, up to 20 minutes). A result link from another Yangopen tool works too."
           },
           "language": {
             "type": "string",
@@ -1882,7 +1892,7 @@
           },
           "file_url": {
             "type": "string",
-            "description": "Or a public https link to the PDF. A result link from another YangOpen tool works too."
+            "description": "Or a public https link to the PDF. A result link from another Yangopen tool works too."
           },
           "page_marks": {
             "type": "boolean",
