@@ -2,7 +2,7 @@
   "identifier": "yangyang1508-yangopen-mcp",
   "name": "YangOpen",
   "version": "1.7.0",
-  "description": "Hosted remote MCP server with 27 tools: Vietnamese-first text to speech (8 languages free, about 2,600 Plus voices), background removal, photo sharpening and colorizing, PDF merge/split/compress, PDF to Markdown, image convert and resize, QR codes and audio to text. OAuth sign-in at the first tool call; free daily allowance.",
+  "description": "Hosted remote MCP server with 27 tools: Vietnamese-first text to speech (8 languages free, about 2,600 Plus voices), background removal, photo sharpening and colorizing, PDF merge/split/compress, PDF to Markdown, image convert and resize, QR codes and audio to text. OAuth sign-in at the first tool call, for accounts made before 14 December 2026; free daily allowance.",
   "author": "YangOpen",
   "authorUrl": "https://yangopen.com",
   "homepage": "https://yangopen.com/guides/claude-mcp-connector/",
@@ -23,7 +23,7 @@
     {
       "locale": "vi-VN",
       "name": "YangOpen",
-      "description": "Máy chủ MCP từ xa với 27 công cụ: đọc văn bản thành giọng nói (ưu tiên tiếng Việt, 8 ngôn ngữ miễn phí, khoảng 2.600 giọng Plus), xoá phông, làm nét và tô màu ảnh, gộp/tách/nén PDF, PDF sang Markdown, đổi định dạng và cỡ ảnh, mã QR, ghi âm thành chữ. Đăng nhập OAuth ở lần gọi công cụ đầu; có lượt miễn phí mỗi ngày.",
+      "description": "Máy chủ MCP từ xa với 27 công cụ: đọc văn bản thành giọng nói (ưu tiên tiếng Việt, 8 ngôn ngữ miễn phí, khoảng 2.600 giọng Plus), xoá phông, làm nét và tô màu ảnh, gộp/tách/nén PDF, PDF sang Markdown, đổi định dạng và cỡ ảnh, mã QR, ghi âm thành chữ. Đăng nhập OAuth ở lần gọi công cụ đầu, cho tài khoản tạo trước 14/12/2026; có lượt miễn phí mỗi ngày.",
       "tags": [
         "chuyển văn bản thành giọng nói",
         "tiếng Việt",
