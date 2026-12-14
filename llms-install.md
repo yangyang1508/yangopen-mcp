@@ -24,12 +24,12 @@ YangOpen is a hosted remote MCP server. There is nothing to clone, build or run 
 
 2. Check the connection: the server should list 27 tools (`list_voices`, `text_to_speech`, `remove_background`, `merge_pdf`, ...). Listing tools needs no sign-in.
 
-3. Sign-in happens at the first tool call. The server answers `401` with a `WWW-Authenticate` header that points to its OAuth metadata. The client opens a browser page where the user signs in to (or creates) a free YangOpen account. Ask the user to finish that page; do not try to fill it in for them.
+3. Sign-in happens at the first tool call. The server answers `401` with a `WWW-Authenticate` header that points to its OAuth metadata. The client opens a browser page where the user signs in to a YangOpen account made before 14 December 2026 (new accounts are no longer opened). Ask the user to finish that page; do not try to fill it in for them.
 
 4. Try a free tool to confirm, for example `number_to_words` with `{"number": 1250000}` or `list_voices`.
 
 ## Notes
 
-- Free voices, text tools and file tools need no credit within a daily allowance. Plus voices and extra photo runs use prepaid credit; say the cost before a long job (`get_balance` shows the balance).
+- Every tool is free within a daily allowance: Basic voices, Plus voices, text, file and photo tools. Nothing is sold; `get_balance` only shows credit left from before 14 December 2026.
 - Photos and files cannot be passed inline: call `get_upload_link`, give the user the link, then call the tool with the returned `file_id` (or pass a public `image_url`).
 - Docs: https://yangopen.com/guides/claude-mcp-connector/

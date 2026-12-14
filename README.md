@@ -7,7 +7,7 @@
 A hosted remote MCP server for Claude and other AI assistants. Vietnamese-first text to speech, photo tools, PDF and picture tools, QR codes, audio to text and a few Vietnamese office helpers.
 
 - **Endpoint:** `https://yangopen.com/mcp` (Streamable HTTP)
-- **Sign-in:** OAuth 2.1 with dynamic client registration. `initialize` and `tools/list` answer without a token; the first tool call asks you to sign in to a YangOpen account.
+- **Sign-in:** OAuth 2.1 with dynamic client registration. `initialize` and `tools/list` answer without a token; the first tool call asks you to sign in to a YangOpen account. Only accounts made before 14 December 2026 can sign in: YangOpen no longer opens new accounts.
 - **Official MCP Registry:** `com.yangopen/mcp`
 - **Docs:** https://yangopen.com/guides/claude-mcp-connector/ (Tiếng Việt: https://yangopen.com/vi/guides/claude-mcp-connector/)
 
@@ -41,7 +41,7 @@ Files go in through `get_upload_link` (a one-time upload page) or a public image
 
 ## Price
 
-Free voices, the text tools and the file tools are free within a daily allowance. Photo tools have 5 free runs a day each. Plus voices and extra photo runs use prepaid credit; there is no subscription. Current prices: https://yangopen.com/pricing/
+Free. Every tool is free within a daily allowance: Basic voices, Plus voices, the text tools and the file tools, and 5 runs a day of each photo tool. Nothing is sold and there is no subscription. The daily limits: https://yangopen.com/pricing.md
 
 ## Example requests
 
