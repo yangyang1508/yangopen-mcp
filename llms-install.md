@@ -22,7 +22,7 @@ YangOpen is a hosted remote MCP server. There is nothing to clone, build or run 
 
    Other clients that read `mcpServers`: use `{ "url": "https://yangopen.com/mcp" }`.
 
-2. Check the connection: the server should list 27 tools (`list_voices`, `text_to_speech`, `remove_background`, `merge_pdf`, ...). Listing tools needs no sign-in.
+2. Check the connection: the server should list 26 tools (`list_voices`, `text_to_speech`, `remove_background`, `merge_pdf`, ...). Listing tools needs no sign-in.
 
 3. Sign-in happens at the first tool call. The server answers `401` with a `WWW-Authenticate` header that points to its OAuth metadata. The client opens a browser page where the user signs in to a YangOpen account made before 14 December 2026 (new accounts are no longer opened). Ask the user to finish that page; do not try to fill it in for them.
 

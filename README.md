@@ -25,7 +25,7 @@ claude mcp add --transport http --scope user yangopen https://yangopen.com/mcp
 
 **Cline, Cursor and other clients:** add a remote (Streamable HTTP) server with the URL `https://yangopen.com/mcp`. The client needs OAuth support. Step-by-step notes for AI agents: [llms-install.md](llms-install.md).
 
-## Tools (27)
+## Tools (26)
 
 | Area | Tools |
 |---|---|
@@ -35,7 +35,7 @@ claude mcp add --transport http --scope user yangopen https://yangopen.com/mcp
 | Pictures | `images_to_pdf`, `compress_image`, `resize_image`, `convert_image` (HEIC to JPG and more) |
 | QR and audio | `read_qr_code`, `make_qr_code`, `audio_to_text` |
 | Text and numbers | `convert_vietnamese_font` (TCVN3/VNI to Unicode), `number_to_words`, `convert_currency`, `convert_time` |
-| Account and files | `get_balance`, `get_upload_link` |
+| Account and files | `get_upload_link` |
 
 Files go in through `get_upload_link` (a one-time upload page) or a public image URL. Results come back as links that work for 24 hours.
 

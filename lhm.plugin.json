@@ -1,8 +1,8 @@
 {
   "identifier": "yangyang1508-yangopen-mcp",
   "name": "YangOpen",
-  "version": "1.7.1",
-  "description": "Hosted remote MCP server with 27 tools: Vietnamese-first text to speech (Basic voices in 8 languages and about 2,200 Plus voices, all free), background removal, photo sharpening and colorizing, PDF merge/split/compress, PDF to Markdown, image convert and resize, QR codes and audio to text. OAuth sign-in at the first tool call, for accounts made before 14 December 2026; free daily allowance.",
+  "version": "1.7.2",
+  "description": "Hosted remote MCP server with 26 tools: Vietnamese-first text to speech (Basic voices in 8 languages and about 2,200 Plus voices, all free), background removal, photo sharpening and colorizing, PDF merge/split/compress, PDF to Markdown, image convert and resize, QR codes and audio to text. OAuth sign-in at the first tool call, for accounts made before 14 December 2026; free daily allowance.",
   "author": "YangOpen",
   "authorUrl": "https://yangopen.com",
   "homepage": "https://yangopen.com/guides/claude-mcp-connector/",
@@ -23,7 +23,7 @@
     {
       "locale": "vi-VN",
       "name": "YangOpen",
-      "description": "Máy chủ MCP từ xa với 27 công cụ: đọc văn bản thành giọng nói (ưu tiên tiếng Việt, giọng Basic 8 ngôn ngữ và khoảng 2.200 giọng Plus, đều miễn phí), xoá phông, làm nét và tô màu ảnh, gộp/tách/nén PDF, PDF sang Markdown, đổi định dạng và cỡ ảnh, mã QR, ghi âm thành chữ. Đăng nhập OAuth ở lần gọi công cụ đầu, cho tài khoản tạo trước 14/12/2026; có lượt miễn phí mỗi ngày.",
+      "description": "Máy chủ MCP từ xa với 26 công cụ: đọc văn bản thành giọng nói (ưu tiên tiếng Việt, giọng Basic 8 ngôn ngữ và khoảng 2.200 giọng Plus, đều miễn phí), xoá phông, làm nét và tô màu ảnh, gộp/tách/nén PDF, PDF sang Markdown, đổi định dạng và cỡ ảnh, mã QR, ghi âm thành chữ. Đăng nhập OAuth ở lần gọi công cụ đầu, cho tài khoản tạo trước 14/12/2026; có lượt miễn phí mỗi ngày.",
       "tags": [
         "chuyển văn bản thành giọng nói",
         "tiếng Việt",
@@ -263,49 +263,6 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "get_balance",
-      "title": "Credit balance",
-      "description": "The user's Yangopen credit balance from before Yangopen became free. No tool needs credit now. Changes nothing.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "balance_credits": {
-            "type": "integer"
-          },
-          "plus_characters": {
-            "type": "integer"
-          },
-          "credits_per_1000_characters": {
-            "type": "integer"
-          },
-          "top_up_url": {
-            "type": "string"
-          },
-          "image_runs": {
-            "type": "integer"
-          },
-          "credits_per_image_run": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "balance_credits",
-          "plus_characters",
-          "credits_per_1000_characters",
-          "top_up_url"
-        ]
-      },
-      "annotations": {
-        "readOnlyHint": true,
         "openWorldHint": false
       }
     },
